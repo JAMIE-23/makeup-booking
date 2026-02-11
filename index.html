@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>오발레 아카데미 - 보강 수업 신청</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --gold: #C4A882;
+    --gold-dark: #A8896A;
+    --gold-light: #E8DCC8;
+    --bg: #FAF8F5;
+    --bg-warm: #F3EDE4;
+    --text-primary: #3D3428;
+    --text-secondary: #6B5D4E;
+    --text-muted: #A09080;
+    --border: #EDE5D8;
+    --border-hover: #D4C5B0;
+    --white: #ffffff;
+    --green: #16A34A;
+    --green-bg: #F0FAF0;
+    --green-border: #BBF7D0;
+    --red: #DC2626;
+    --red-bg: #FEF2F2;
+    --red-border: #FECACA;
+    --orange: #EA580C;
+    --orange-bg: #FFF7ED;
+  }
+  
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(168deg, var(--bg) 0%, var(--bg-warm) 40%, #EDE5D8 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 40px 0 24px;
+    border-bottom: 1px solid #E8DDD0;
+    margin-bottom: 28px;
+  }
+  .header-inner { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; }
+  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  .header p { font-size: 14px; color: var(--text-muted); letter-spacing: 1px; }
+  
+  /* Cards */
+  .card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    margin-bottom: 16px;
+  }
+  .card-compact { padding: 20px 24px; }
+  .card-center { text-align: center; padding: 32px 24px; }
+  
+  /* Form */
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; display: block; }
+  .input-field {
+    width: 100%; padding: 14px 16px; border: 1.5px solid #E0D5C5; border-radius: 12px;
+    font-size: 15px; background: var(--white); transition: all 0.25s ease;
+    font-family: inherit; color: var(--text-primary);
+  }
+  .input-field:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196,168,130,0.15); }
+  .input-field::placeholder { color: #BEB0A0; }
+  .input-upper { text-transform: uppercase; }
+  
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: white; border: none; padding: 14px 32px; border-radius: 12px;
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+    letter-spacing: 0.3px; width: 100%; font-family: inherit;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(196,168,130,0.4); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+  .btn-primary:active { transform: translateY(0); }
+  
+  .btn-secondary {
+    background: var(--white); color: #8B7355; border: 1.5px solid var(--border-hover); padding: 12px 24px;
+    border-radius: 12px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.25s ease;
+    font-family: inherit;
+  }
+  .btn-secondary:hover { background: var(--bg); border-color: var(--gold); }
+  
+  .btn-row { display: flex; gap: 10px; }
+  .btn-flex1 { flex: 1; }
+  .btn-flex2 { flex: 2; }
+  
+  .btn-back {
+    background: var(--white); border: 1.5px solid #E0D5C5; border-radius: 10px;
+    width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 18px; color: #8B7355; transition: all 0.2s ease; flex-shrink: 0;
+  }
+  .btn-back:hover { border-color: var(--gold); background: var(--bg); }
+  
+  /* Tags */
+  .tag {
+    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 600;
+  }
+  .tag-youth { background: #FED7AA; color: #EA580C; }
+  .tag-elem { background: #BFDBFE; color: #2563EB; }
+  .tag-adult { background: #DDD6FE; color: #7C3AED; }
+  .tag-full { background: #FEE2E2; color: var(--red); }
+  .tag-confirmed { background: var(--green-bg); color: var(--green); }
+  
+  /* Info grid */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .info-box { background: var(--bg); border-radius: 10px; padding: 12px 14px; }
+  .info-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .info-value { font-size: 15px; font-weight: 600; }
+  .info-value-sm { font-size: 13px; font-weight: 500; }
+  
+  /* Makeup count box */
+  .makeup-box {
+    border-radius: 12px; padding: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .makeup-box.available { background: var(--green-bg); border: 1px solid var(--green-border); }
+  .makeup-box.exhausted { background: var(--red-bg); border: 1px solid var(--red-border); }
+  .makeup-count { font-size: 28px; font-weight: 700; }
+  .makeup-count.green { color: var(--green); }
+  .makeup-count.red { color: var(--red); }
+  .makeup-total { font-size: 13px; color: var(--text-muted); }
+  
+  /* Booking list */
+  .booking-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+  }
+  .booking-item + .booking-item { border-top: 1px solid #F3EDE4; }
+  .booking-info { font-size: 13px; font-weight: 500; }
+  
+  /* Filter tabs */
+  .filter-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 8px 16px; border-radius: 20px; border: 1.5px solid #E0D5C5; background: var(--white);
+    font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;
+    font-family: inherit; color: #8B7355;
+  }
+  .filter-btn.active { background: var(--text-primary); color: var(--white); border-color: var(--text-primary); }
+  .filter-btn:hover:not(.active) { border-color: var(--gold); background: var(--bg); }
+  
+  /* Remaining indicator */
+  .remaining-bar {
+    background: var(--white); border-radius: 12px; padding: 12px 16px;
+    border: 1px solid var(--border); margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .remaining-bar span:first-child { font-size: 13px; color: var(--text-secondary); }
+  .remaining-bar span:last-child { font-size: 15px; font-weight: 700; color: var(--green); }
+  
+  /* Schedule cards */
+  .schedule-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .schedule-card {
+    background: var(--white); border-radius: 14px; padding: 18px;
+    border: 1.5px solid var(--border); cursor: pointer; transition: all 0.25s ease;
+  }
+  .schedule-card:hover:not(.full):not(.selected) {
+    border-color: var(--gold); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  .schedule-card.selected { border-color: var(--gold); background: #FBF8F4; box-shadow: 0 4px 15px rgba(196,168,130,0.2); }
+  .schedule-card.full { opacity: 0.5; cursor: not-allowed; }
+  
+  .schedule-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .schedule-tags { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .schedule-time { display: flex; align-items: center; gap: 6px; }
+  .schedule-day { font-size: 22px; font-weight: 700; line-height: 1; }
+  .schedule-hour { font-size: 16px; font-weight: 500; color: var(--text-secondary); }
+  .schedule-day.muted, .schedule-hour.muted { color: #BEB0A0; }
+  
+  .schedule-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .check-circle {
+    width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border-hover);
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;
+  }
+  .check-circle.checked { background: var(--gold); border-color: var(--gold); }
+  .spots { font-size: 12px; font-weight: 600; }
+  .spots.green { color: var(--green); }
+  .spots.orange { color: var(--orange); }
+  .spots.red { color: var(--red); }
+  
+  /* Capacity bar */
+  .capacity-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; margin-top: 10px; }
+  .capacity-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+  .capacity-fill.green { background: #86EFAC; }
+  .capacity-fill.orange { background: #FB923C; }
+  .capacity-fill.red { background: #F87171; }
+  
+  /* Confirm details */
+  .confirm-details { background: var(--bg); border-radius: 14px; padding: 20px; text-align: left; margin-bottom: 28px; }
+  .confirm-row { display: flex; justify-content: space-between; margin-bottom: 14px; }
+  .confirm-row:last-child { margin-bottom: 0; }
+  .confirm-label { font-size: 13px; color: var(--text-muted); }
+  .confirm-value { font-size: 14px; font-weight: 600; }
+  .confirm-divider { height: 1px; background: var(--border); margin: 4px 0 14px; }
+  
+  /* Done */
+  .done-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-bg) 0%, #DCFCE7 100%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px; font-size: 32px;
+  }
+  
+  /* Notice */
+  .notice { background: var(--orange-bg); border-radius: 12px; padding: 14px 16px; margin-bottom: 28px; text-align: left; }
+  .notice p { font-size: 13px; color: var(--orange); line-height: 1.6; }
+  
+  /* Error */
+  .error-box {
+    background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 20px; font-size: 13px; color: var(--red); line-height: 1.5;
+  }
+  
+  /* Loading */
+  .loading {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 40px; color: var(--text-muted); font-size: 14px;
+  }
+  .spinner {
+    width: 20px; height: 20px; border: 2.5px solid var(--border);
+    border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  
+  /* Sticky bottom */
+  .sticky-bottom {
+    position: sticky; bottom: 0; padding: 12px 0 24px;
+    background: linear-gradient(0deg, #F3EDE4 60%, transparent);
+  }
+  
+  /* Footer */
+  .footer { text-align: center; padding: 32px 0 40px; font-size: 11px; color: #C4B8A8; line-height: 1.8; }
+  
+  /* Animations */
+  .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  
+  /* Section title */
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .section-header h2 { font-size: 17px; font-weight: 600; }
+  .section-header p { font-size: 12px; color: var(--text-muted); }
+  
+  .hint { text-align: center; font-size: 12px; color: #BEB0A0; margin-top: 20px; }
+  
+  h2 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-inner">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#C4A882" stroke-width="1.5"/><ellipse cx="16" cy="14" rx="4" ry="6" stroke="#C4A882" stroke-width="1.2"/><path d="M12 20 Q16 26 20 20" stroke="#C4A882" stroke-width="1.2"/><line x1="16" y1="8" x2="16" y2="6" stroke="#C4A882"/><circle cx="16" cy="5" r="1.5" fill="#C4A882"/></svg>
+      <h1>오발레 아카데미</h1>
+    </div>
+    <p>보강 수업 신청</p>
+  </div>
+
+  <!-- Content rendered by JS -->
+  <div id="content"></div>
+
+  <div class="footer">
+    오발레 아카데미 · 보강 수업 예약 시스템<br>
+    문의: 학원 대표번호
+  </div>
+</div>
+
+<script>
+// ============================================================
+// ★★★ 아래 URL을 본인의 Google Apps Script 웹앱 URL로 변경하세요 ★★★
+// ============================================================
+const API_URL = 'https://script.google.com/macros/s/AKfycbw3ujaqa-K1VEEVMGr_-vdSKzMVzw0qP5hIGLSMUYfF81rIp2NksEm1eQuErgOdBJA8/exec';
+// ============================================================
+
+// State
+let state = {
+  step: 'login', // login, info, schedule, confirm, done
+  name: '',
+  studentId: '',
+  student: null,
+  schedules: [],
+  bookings: [],
+  selectedSchedule: null,
+  filter: 'all',
+  error: '',
+  loading: false,
+};
+
+// Tag class helper
+function getTagClass(className) {
+  if (className.startsWith('유아')) return 'tag-youth';
+  if (className.startsWith('초등')) return 'tag-elem';
+  if (className.startsWith('성인')) return 'tag-adult';
+  return '';
+}
+
+// API call helper
+async function apiCall(params) {
+  const url = new URL(API_URL);
+  Object.keys(params).forEach(k => url.searchParams.append(k, params[k]));
+  
+  try {
+    const response = await fetch(url.toString());
+    const data = await response.json();
+    return data;
+  } catch (e) {
+    return { success: false, error: '서버 연결에 실패했습니다. 잠시 후 다시 시도해주세요.' };
+  }
+}
+
+// Render
+function render() {
+  const el = document.getElementById('content');
+  
+  switch (state.step) {
+    case 'login': el.innerHTML = renderLogin(); break;
+    case 'info': el.innerHTML = renderInfo(); break;
+    case 'schedule': el.innerHTML = renderSchedule(); break;
+    case 'confirm': el.innerHTML = renderConfirm(); break;
+    case 'done': el.innerHTML = renderDone(); break;
+  }
+  
+  bindEvents();
+}
+
+// ===== LOGIN =====
+function renderLogin() {
+  return `
+    <div class="card card-center fade-in" style="padding: 32px 24px;">
+      <h2>본인 확인</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:24px;">등록 시 안내받은 이름과 출결번호를 입력해주세요.</p>
+      
+      <div class="form-group">
+        <label class="form-label">이름</label>
+        <input class="input-field" id="inputName" placeholder="홍길동" value="${state.name}">
+      </div>
+      <div class="form-group" style="margin-bottom:24px;">
+        <label class="form-label">출결번호</label>
+        <input class="input-field input-upper" id="inputId" placeholder="A001" value="${state.studentId}">
+      </div>
+      
+      ${state.error ? `<div class="error-box">${state.error}</div>` : ''}
+      
+      <button class="btn-primary" id="btnLogin" ${state.loading ? 'disabled' : ''}>
+        ${state.loading ? '<span class="spinner" style="display:inline-block;width:16px;height:16px;border-width:2px;vertical-align:middle;margin-right:8px;"></span>조회 중...' : '조회하기'}
+      </button>
+    </div>
+    <p class="hint">출결번호를 모르시면 학원으로 문의해주세요.</p>
+  `;
+}
+
+// ===== INFO =====
+function renderInfo() {
+  const s = state.student;
+  const remaining = s.remainingMakeup;
+  const isAvailable = remaining > 0;
+  
+  let bookingsHtml = '';
+  if (state.bookings.length > 0) {
+    const items = state.bookings.map(b => `
+      <div class="booking-item">
+        <span class="booking-info">${b.className} · ${b.day} ${b.time}</span>
+        <span class="tag tag-confirmed">${b.status}</span>
+      </div>
+    `).join('');
+    
+    bookingsHtml = `
+      <div class="card card-compact">
+        <h3>보강 신청 내역</h3>
+        ${items}
+      </div>
+    `;
+  }
+  
+  return `
+    <div class="fade-in">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;">
+          <div>
+            <h2 style="font-size:20px; margin-bottom:2px;">${s.name}</h2>
+            <p style="font-size:13px; color:var(--text-muted);">${s.id}</p>
+          </div>
+          <span class="tag ${getTagClass(s.class)}">${s.class}</span>
+        </div>
+        
+        <div class="info-grid">
+          <div class="info-box">
+            <p class="info-label">등록 유형</p>
+            <p class="info-value">${s.planType}</p>
+          </div>
+          <div class="info-box">
+            <p class="info-label">등록 기간</p>
+            <p class="info-value-sm">${s.startDate.slice(5)} ~ ${s.endDate.slice(5)}</p>
+          </div>
+        </div>
+        
+        <div class="makeup-box ${isAvailable ? 'available' : 'exhausted'}">
+          <span style="font-size:14px; font-weight:500;">보강 가능 횟수</span>
+          <div style="display:flex; align-items:baseline; gap:4px;">
+            <span class="makeup-count ${isAvailable ? 'green' : 'red'}">${remaining}</span>
+            <span class="makeup-total">/ ${s.maxMakeup}회</span>
+          </div>
+        </div>
+        ${s.usedMakeup > 0 ? `<p style="font-size:12px; color:var(--text-muted); margin-top:8px;">이미 ${s.usedMakeup}회 사용 완료</p>` : ''}
+      </div>
+      
+      ${bookingsHtml}
+      
+      <div class="btn-row">
+        <button class="btn-secondary btn-flex1" id="btnLogout">로그아웃</button>
+        ${isAvailable 
+          ? `<button class="btn-primary btn-flex2" id="btnGoSchedule">보강 신청하기</button>`
+          : `<button class="btn-primary btn-flex2" disabled>보강 횟수를 모두 사용했습니다</button>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+// ===== SCHEDULE =====
+function renderSchedule() {
+  const s = state.student;
+  const remaining = s.remainingMakeup;
+  const accessible = s.accessibleClasses || [];
+  
+  // Filter
+  const filtered = state.filter === 'all' 
+    ? state.schedules 
+    : state.schedules.filter(sc => sc.className === state.filter);
+  
+  // Filter buttons
+  const filterBtns = ['all', ...accessible].map(f => {
+    const label = f === 'all' ? '전체' : f;
+    const active = state.filter === f ? 'active' : '';
+    return `<button class="filter-btn ${active}" data-filter="${f}">${label}</button>`;
+  }).join('');
+  
+  // Schedule cards
+  const cards = filtered.map(sc => {
+    const isFull = sc.isFull;
+    const isSelected = state.selectedSchedule && state.selectedSchedule.id === sc.id;
+    const spots = sc.remaining;
+    const pct = (sc.enrolled / sc.capacity) * 100;
+    const fillClass = isFull ? 'red' : pct > 70 ? 'orange' : 'green';
+    const spotsClass = isFull ? 'red' : spots <= 2 ? 'orange' : 'green';
+    
+    return `
+      <div class="schedule-card ${isFull ? 'full' : ''} ${isSelected ? 'selected' : ''}" data-schedule-id="${sc.id}">
+        <div class="schedule-top">
+          <div style="flex:1">
+            <div class="schedule-tags">
+              <span class="tag ${getTagClass(sc.className)}">${sc.className}</span>
+              ${isFull ? '<span class="tag tag-full">마감</span>' : ''}
+            </div>
+            <div class="schedule-time">
+              <span class="schedule-day ${isFull ? 'muted' : ''}">${sc.day}</span>
+              <span class="schedule-hour ${isFull ? 'muted' : ''}">${sc.time}</span>
+            </div>
+          </div>
+          <div class="schedule-right">
+            <div class="check-circle ${isSelected ? 'checked' : ''}">
+              ${isSelected ? '<span style="color:white;font-size:14px;">✓</span>' : ''}
+            </div>
+            <span class="spots ${spotsClass}">
+              ${isFull ? '0석' : `잔여 ${spots}석`}
+            </span>
+          </div>
+        </div>
+        <div class="capacity-bar">
+          <div class="capacity-fill ${fillClass}" style="width:${pct}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  const selectedLabel = state.selectedSchedule 
+    ? `${state.selectedSchedule.day} ${state.selectedSchedule.time} ${state.selectedSchedule.className} 선택`
+    : '수업을 선택해주세요';
+  
+  return `
+    <div class="fade-in">
+      <div class="section-header">
+        <button class="btn-back" id="btnBackToInfo">←</button>
+        <div>
+          <h2>수업 선택</h2>
+          <p>보강 가능한 수업 중 원하는 시간을 선택해주세요</p>
+        </div>
+      </div>
+      
+      <div class="filter-row">${filterBtns}</div>
+      
+      <div class="remaining-bar">
+        <span>남은 보강 횟수</span>
+        <span>${remaining}회</span>
+      </div>
+      
+      ${state.loading 
+        ? '<div class="loading"><div class="spinner"></div>수업 정보를 불러오는 중...</div>'
+        : filtered.length === 0 
+          ? '<div class="loading" style="color:var(--text-muted)">표시할 수업이 없습니다.</div>'
+          : `<div class="schedule-list">${cards}</div>`
+      }
+      
+      <div class="sticky-bottom">
+        <button class="btn-primary" id="btnGoConfirm" ${!state.selectedSchedule ? 'disabled' : ''}>
+          ${selectedLabel}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// ===== CONFIRM =====
+function renderConfirm() {
+  const s = state.student;
+  const sc = state.selectedSchedule;
+  const remaining = s.remainingMakeup;
+  const afterRemaining = remaining - 1;
+  
+  return `
+    <div class="card card-center fade-in">
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:24px;">📋</div>
+      
+      <h2 style="font-size:18px; margin-bottom:8px;">보강 신청 확인</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:28px;">아래 내용으로 보강을 신청합니다.</p>
+      
+      <div class="confirm-details">
+        <div class="confirm-row">
+          <span class="confirm-label">이름</span>
+          <span class="confirm-value">${s.name}</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-label">소속반</span>
+          <span class="confirm-value">${s.class}</span>
+        </div>
+        <div class="confirm-divider"></div>
+        <div class="confirm-row">
+          <span class="confirm-label">보강 수업</span>
+          <span class="confirm-value" style="color:var(--gold-dark)">${sc.className}</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-label">수업 시간</span>
+          <span class="confirm-value">${sc.day}요일 ${sc.time}</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-label">신청 후 남은 횟수</span>
+          <span class="confirm-value" style="color:${afterRemaining > 0 ? 'var(--green)' : 'var(--orange)'}">${afterRemaining}회</span>
+        </div>
+      </div>
+      
+      ${state.error ? `<div class="error-box">${state.error}</div>` : ''}
+      
+      <div class="btn-row">
+        <button class="btn-secondary btn-flex1" id="btnBackToSchedule">뒤로</button>
+        <button class="btn-primary btn-flex2" id="btnConfirmBook" ${state.loading ? 'disabled' : ''}>
+          ${state.loading ? '<span class="spinner" style="display:inline-block;width:16px;height:16px;border-width:2px;vertical-align:middle;margin-right:8px;"></span>처리 중...' : '신청 확정'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// ===== DONE =====
+function renderDone() {
+  const sc = state.selectedSchedule;
+  
+  return `
+    <div class="card card-center fade-in" style="padding:40px 24px;">
+      <div class="done-icon">✓</div>
+      
+      <h2 style="font-size:20px; margin-bottom:8px;">보강 신청 완료!</h2>
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:32px; line-height:1.6;">
+        ${sc.className}<br>
+        <strong style="color:var(--text-primary)">${sc.day}요일 ${sc.time}</strong><br>
+        수업으로 보강이 신청되었습니다.
+      </p>
+      
+      <div class="notice">
+        <p>💡 수업 시작 전까지 취소가 필요하시면 학원으로 연락해주세요.</p>
+      </div>
+      
+      <div class="btn-row">
+        <button class="btn-secondary btn-flex1" id="btnBackToInfoFromDone">내 정보 보기</button>
+        <button class="btn-primary btn-flex1" id="btnRestart">처음으로</button>
+      </div>
+    </div>
+  `;
+}
+
+// ===== EVENT BINDING =====
+function bindEvents() {
+  // Login
+  const btnLogin = document.getElementById('btnLogin');
+  if (btnLogin) {
+    btnLogin.addEventListener('click', handleLogin);
+    document.getElementById('inputName')?.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+    document.getElementById('inputId')?.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+    // Sync inputs
+    document.getElementById('inputName')?.addEventListener('input', e => { state.name = e.target.value; });
+    document.getElementById('inputId')?.addEventListener('input', e => { state.studentId = e.target.value; });
+  }
+  
+  // Logout
+  document.getElementById('btnLogout')?.addEventListener('click', () => {
+    state = { ...state, step: 'login', student: null, name: '', studentId: '', error: '', bookings: [], schedules: [], selectedSchedule: null, filter: 'all' };
+    render();
+  });
+  
+  // Go to schedule
+  document.getElementById('btnGoSchedule')?.addEventListener('click', async () => {
+    state.loading = true;
+    state.step = 'schedule';
+    state.filter = 'all';
+    state.selectedSchedule = null;
+    render();
+    
+    const result = await apiCall({ action: 'getSchedules', studentClass: state.student.class });
+    state.loading = false;
+    if (result.success) {
+      state.schedules = result.schedules;
+    } else {
+      state.error = result.error;
+    }
+    render();
+  });
+  
+  // Back to info
+  document.getElementById('btnBackToInfo')?.addEventListener('click', async () => {
+    state.step = 'info';
+    state.selectedSchedule = null;
+    state.error = '';
+    // Refresh student info
+    const loginResult = await apiCall({ action: 'login', name: state.student.name, studentId: state.student.id });
+    if (loginResult.success) state.student = loginResult.student;
+    const bookResult = await apiCall({ action: 'getBookings', studentId: state.student.id });
+    if (bookResult.success) state.bookings = bookResult.bookings;
+    render();
+  });
+  
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.filter = btn.dataset.filter;
+      render();
+    });
+  });
+  
+  // Schedule selection
+  document.querySelectorAll('.schedule-card:not(.full)').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = card.dataset.scheduleId;
+      const sched = state.schedules.find(s => s.id === id);
+      state.selectedSchedule = state.selectedSchedule?.id === id ? null : sched;
+      render();
+    });
+  });
+  
+  // Go to confirm
+  document.getElementById('btnGoConfirm')?.addEventListener('click', () => {
+    if (state.selectedSchedule) {
+      state.step = 'confirm';
+      state.error = '';
+      render();
+    }
+  });
+  
+  // Back to schedule
+  document.getElementById('btnBackToSchedule')?.addEventListener('click', () => {
+    state.step = 'schedule';
+    state.error = '';
+    render();
+  });
+  
+  // Confirm booking
+  document.getElementById('btnConfirmBook')?.addEventListener('click', handleBook);
+  
+  // Done buttons
+  document.getElementById('btnBackToInfoFromDone')?.addEventListener('click', async () => {
+    state.step = 'info';
+    // Refresh
+    const loginResult = await apiCall({ action: 'login', name: state.student.name, studentId: state.student.id });
+    if (loginResult.success) state.student = loginResult.student;
+    const bookResult = await apiCall({ action: 'getBookings', studentId: state.student.id });
+    if (bookResult.success) state.bookings = bookResult.bookings;
+    state.selectedSchedule = null;
+    render();
+  });
+  
+  document.getElementById('btnRestart')?.addEventListener('click', () => {
+    state = { ...state, step: 'login', student: null, name: '', studentId: '', error: '', bookings: [], schedules: [], selectedSchedule: null, filter: 'all' };
+    render();
+  });
+}
+
+// ===== HANDLERS =====
+async function handleLogin() {
+  const name = document.getElementById('inputName')?.value.trim();
+  const studentId = document.getElementById('inputId')?.value.trim();
+  
+  if (!name || !studentId) {
+    state.error = '이름과 출결번호를 모두 입력해주세요.';
+    render();
+    return;
+  }
+  
+  state.name = name;
+  state.studentId = studentId;
+  state.error = '';
+  state.loading = true;
+  render();
+  
+  // Login
+  const loginResult = await apiCall({ action: 'login', name, studentId });
+  
+  if (!loginResult.success) {
+    state.loading = false;
+    state.error = loginResult.error;
+    render();
+    return;
+  }
+  
+  // Get bookings
+  const bookResult = await apiCall({ action: 'getBookings', studentId: loginResult.student.id });
+  
+  state.loading = false;
+  state.student = loginResult.student;
+  state.bookings = bookResult.success ? bookResult.bookings : [];
+  state.step = 'info';
+  state.error = '';
+  render();
+}
+
+async function handleBook() {
+  state.loading = true;
+  state.error = '';
+  render();
+  
+  const result = await apiCall({
+    action: 'book',
+    studentId: state.student.id,
+    name: state.student.name,
+    studentClass: state.student.class,
+    scheduleId: state.selectedSchedule.id,
+  });
+  
+  state.loading = false;
+  
+  if (!result.success) {
+    state.error = result.error;
+    render();
+    return;
+  }
+  
+  // Update remaining count
+  state.student.remainingMakeup = result.remainingMakeup;
+  state.student.usedMakeup = state.student.maxMakeup - result.remainingMakeup;
+  state.step = 'done';
+  render();
+}
+
+// Init
+render();
+</script>
+</body>
+</html>
